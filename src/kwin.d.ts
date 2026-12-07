@@ -39,6 +39,21 @@ export interface KWinWorkspaceWindow {
    * Is fullscreen
    */
   fullScreen: boolean;
+
+  /**
+   * Can be moved
+   */
+  moveable: boolean;
+
+  /**
+   * Can be resized
+   */
+  resizeable: boolean;
+
+  /**
+   * Set maximized state
+   */
+  setMaximize: (vertically: boolean, horizontally: boolean) => void;
 }
 
 /**
@@ -68,7 +83,7 @@ export interface KWinWorkspace {
  * KWin enums
  */
 export interface KWin {
-  WorkArea: KWinClientAreaOption;
+  MaximizeArea: KWinClientAreaOption;
 }
 
 declare global {

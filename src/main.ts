@@ -44,19 +44,31 @@ const forcePlaceWindow = function (props: {
     return;
   }
 
-  // Grab full usable area
-  const screen = workspace.clientArea(KWin.WorkArea, win);
+  // Window cannot be placed, bail
+  if (!win.moveable || !win.resizeable) {
+    return;
+  }
+
+  // Grab usable area of the window's screen
+  const screen = workspace.clientArea(KWin.MaximizeArea, win);
   if (!screen) {
     return;
   }
 
-  // Commit new geometry
   const { xScale, yScale, widthScale, heightScale } = props;
+  const left = Math.round(screen.width * xScale);
+  const top = Math.round(screen.height * yScale);
+  const right = Math.round(screen.width * (xScale + widthScale));
+  const bottom = Math.round(screen.height * (yScale + heightScale));
+
+  win.setMaximize(false, false);
+
+  // Commit new geometry
   win.frameGeometry = {
-    x: screen.x + Math.round(screen.width * xScale),
-    y: screen.y + Math.round(screen.height * yScale),
-    width: Math.round(screen.width * widthScale),
-    height: Math.round(screen.height * heightScale),
+    x: screen.x + left,
+    y: screen.y + top,
+    width: right - left,
+    height: bottom - top,
   };
 };
 
