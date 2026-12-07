@@ -89,6 +89,7 @@ const main = async function () {
   const distDir = resolve(projectRootDir, "dist", packageJson.name);
   const codeDir = resolve(distDir, "contents", "code");
 
+  await rm(distDir, { recursive: true, force: true });
   await mkdir(codeDir, { recursive: true });
   await esbuild(srcDir, codeDir);
   await generateMetadata(distDir);
