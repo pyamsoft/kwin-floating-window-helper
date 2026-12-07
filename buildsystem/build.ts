@@ -26,11 +26,20 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 const projectRootDir = dirname(scriptDir);
 const srcDir = resolve(projectRootDir, "src");
 
+const readableWordOverrides: Record<string, string> = {
+  kwin: "KWin",
+};
+
 const nodeNameToReadableName = function (s: string): string {
   return s
-    .replace(/-/g, " ")
-    .split(" ")
-    .map((s) => s[0].toUpperCase() + s.slice(1))
+    .split("-")
+    .filter((word) => word.length > 0)
+    .map(
+      (word) => {
+        const override = readableWordOverrides[word];
+        return override || word[0].toUpperCase() + word.slice(1);
+      }
+    )
     .join(" ");
 };
 
