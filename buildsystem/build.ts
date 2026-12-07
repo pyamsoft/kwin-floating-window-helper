@@ -16,12 +16,13 @@
  * limitations under the License.
  */
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import packageJson from "../package.json" with { type: "json" };
 
-const scriptDir = dirname(new URL(import.meta.url).pathname);
+const scriptDir = dirname(fileURLToPath(import.meta.url));
 const projectRootDir = dirname(scriptDir);
 const srcDir = resolve(projectRootDir, "src");
 
@@ -41,6 +42,7 @@ const esbuild = async function (srcDir: string, outDir: string) {
     minify: true,
     format: "esm",
     platform: "neutral",
+    target: "es2016",
     define: {
       __PACKAGE_NAME__: JSON.stringify(packageJson.name),
     },
