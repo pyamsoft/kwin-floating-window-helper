@@ -7,7 +7,7 @@ readonly ROOT_DIR
 
 main() {
   # Make install directory
-  _data_dir="${XDG_DATA_DIR:-"${HOME}/.local/share"}"
+  _data_dir="${XDG_DATA_HOME:-"${HOME}/.local/share"}"
   _install_root="${_data_dir}/kwin/scripts"
   unset _data_dir
 

@@ -46,12 +46,12 @@ main() {
 
   _corepack_target="${ROOT_DIR}/lib"
   rm -rf "${_corepack_target}" || {
-    printf -- 'Failed to prune corepack install directory: %s' "${_corepack_target}"
+    _log 'Failed to prune corepack install directory: %s' "${_corepack_target}"
     return 1
   }
 
   mkdir -p "${_corepack_target}" || {
-    printf -- 'Failed to prepare corepack install directory: %s' "${_corepack_target}"
+    _log 'Failed to prepare corepack install directory: %s' "${_corepack_target}"
     return 1
   }
 

@@ -16,7 +16,7 @@
 # limitations under the License.
 #
 
-readonly NAME="setup"
+readonly NAME="pnpm"
 
 BIN_DIR="$(dirname "$(realpath "$0")")"
 ROOT_DIR="$(realpath "${BIN_DIR}/..")"
@@ -48,11 +48,19 @@ main() {
   _pnpm="${_corepack_target}/pnpm"
   if [ ! -d "${_corepack_target}" ] || [ ! -x "${_pnpm}" ]; then
     _log 'Corepack install is missing. Running setup...'
-    if [ -x "${BIN_DIR}/setup" ]; then
-      "${BIN_DIR}/setup" || {
-        _log 'Failed running local setup.'
-        return 1
-      }
+    if [ ! -x "${BIN_DIR}/setup" ]; then
+      _log 'Missing executable setup script: %s' "${BIN_DIR}/setup"
+      return 1
+    fi
+
+    "${BIN_DIR}/setup" || {
+      _log 'Failed running local setup.'
+      return 1
+    }
+
+    if [ ! -x "${_pnpm}" ]; then
+      _log 'Setup did not install pnpm: %s' "${_pnpm}"
+      return 1
     fi
   fi
 
